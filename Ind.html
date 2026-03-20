@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Hack Prank</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    color: white;
+    font-family: monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    transition: 1s;
+}
+
+#text {
+    font-size: 24px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div id="text"></div>
+
+<script>
+let text = document.getElementById("text");
+
+function typeWriter(message, speed, callback) {
+    text.innerHTML = "";
+    let i = 0;
+    let interval = setInterval(() => {
+        text.innerHTML += message.charAt(i);
+        i++;
+        if (i >= message.length) {
+            clearInterval(interval);
+            if (callback) setTimeout(callback, 1500);
+        }
+    }, speed);
+}
+
+// المشهد 1
+typeWriter("اهلا بيك في المكان الي مش هتعرف تطلع منه", 50, () => {
+
+    // المشهد 2
+    typeWriter("تم تهكيرك... ونقل بياناتك بالكامل", 50, () => {
+
+        // المشهد 3 (شاشة بيضا)
+        document.body.style.background = "white";
+        document.body.style.color = "black";
+
+        typeWriter("انا اراك", 80, () => {
+
+            // المشهد 4 (النهاية)
+            typeWriter("😂 دا كان مقلب يا اهبل يلا غور من هنا", 50);
+
+        });
+
+    });
+
+});
+</script>
+
+</body>
+</html>
